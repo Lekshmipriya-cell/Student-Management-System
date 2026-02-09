@@ -1,0 +1,38 @@
+{% extends 'main.html'%}
+{% block content %}
+
+{% load static %}
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/student_form.css' %}">
+  {% endblock%}
+<div class="student-form-container">
+    <div class="student-form-box">
+        <h1>Student Form Page</h1>
+        <hr>
+        <form action="" method="POST">
+            {% csrf_token %}
+             
+
+            <label>First Name:</label>
+            <input type="text" name="fname" value="{{request.user.first_name}}" readonly>
+
+            <label>Last Name:</label>
+            <input type="text" name="lname" value="{{request.user.last_name}}" readonly>
+
+            <label>Email:</label>
+            <input type="email" name="email" value="{{request.user.email}}" readonly> 
+
+            <label>Contact:</label>
+            <input type="number" name="contact">
+
+            <label>Address:</label>
+            <input type="text" name="address">
+
+            <label>Branch:</label>
+            <input type="text" name="branch">
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

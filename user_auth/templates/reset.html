@@ -1,0 +1,22 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<br><br>
+<center><h1>Reset Password</h1></center>
+<br><br>
+{% if messages %}
+    {% for msg in messages %}
+        <p>{{msg}}</p>
+    {% endfor %}
+{% endif %}
+
+<center>
+    <form action="" method="POST">
+        {% csrf_token %}
+        <label for="">Enter Old Password</label>
+        <input type="password" name="old_psswd"><br><br>
+        {{form.as_p}} <br><br>
+        <button type="submit">Submit</button>
+    </form>
+</center>
+{% endblock %}

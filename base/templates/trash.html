@@ -1,0 +1,39 @@
+{% extends 'main.html' %}
+
+{% load static %}
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/trash.css' %}">
+  {% endblock%}
+{% block content %}
+<center class="trash-container">
+    <h2>Deleted Data</h2>
+
+    <table class="trash-table">
+        <thead>
+            <tr>
+                <th>Course</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in data %}
+            <tr>
+                <td>{{i.course.course_name}}</td>
+                <td>
+                    <a href="{% url 'delete_permanent' i.id %}">
+                        <button class="delete-btn" type="button">DELETE</button>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if messages %}
+        {% for msg in messages %}
+            <p class="message">{{ msg }}</p>
+        {% endfor %}
+    {% endif %}
+</center>
+
+{% endblock %}

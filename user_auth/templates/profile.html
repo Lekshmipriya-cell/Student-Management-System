@@ -1,0 +1,45 @@
+{% extends 'main.html' %}
+{%load static%}
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+    {% endblock%}
+
+    
+{% block content %}
+
+{% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<div class="profile-container">
+    
+    <div class="profile-box">
+        <h2>PROFILE</h2>
+<hr>
+        <p><strong>User:</strong> {{ request.user }}</p>
+        <p><strong>User name:</strong> {{ request.user.username }}</p>
+        <p><strong>First Name:</strong> {{ request.user.first_name }}</p>
+        <p><strong>Last Name:</strong> {{ request.user.last_name}}</p>
+        <p><strong>Email:</strong> {{request.user.email}}</p>
+        
+        
+        <p><strong>Address:</strong> {{ student.address }}</p>
+        <p><strong>Contact:</strong> {{ student.contact }}</p>
+        <p><strong>Branch:</strong> {{ student.branch }}</p>
+        
+        
+        <!-- <label for="">Reset your password</label> -->
+        <a href="{% url 'reset' %}">
+            <button class="reset-btn" type="button">Reset Password</button>
+        </a>
+        <a href="{% url 'update_list' %}">
+                <button class="edit-btn" type="button">Edit Profile</button>
+            </a>
+    </div>
+</div>
+
+{% endblock %}

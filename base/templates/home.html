@@ -1,0 +1,15 @@
+{% extends 'main.html'%}
+{% load static %}
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/student_form.css' %}">
+  {% endblock%}
+{% block content %}
+<center><h1>Home page</h1></center>
+{% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endblock%}

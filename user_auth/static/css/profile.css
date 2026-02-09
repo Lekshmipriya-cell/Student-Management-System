@@ -1,0 +1,78 @@
+.messages-container {
+    width: 60%;
+    margin: 20px auto;
+    text-align: center;
+}
+
+.message {
+    background: #ffe8e8;
+    color: #d8000c;
+    border-left: 5px solid #d8000c;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+
+
+.profile-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.profile-box {
+    width: 400px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: left;
+    position: relative;
+}
+
+.profile-box h2 {
+    text-align: center;
+    color: #0F5EC0;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.profile-box hr {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin-bottom: 20px;
+}
+
+.profile-box p {
+    font-size: 16px;
+    margin: 10px 0;
+    color: #333;
+}
+
+.profile-box p strong {
+    color: #0F5EC0;
+}
+
+.reset-btn, .edit-btn{
+    background: #0F5EC0;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.2s ease;
+}
+
+.reset-btn:hover,
+.edit-btn:hover {
+    background: #1A73E8;
+}
+
+.profile-box a {
+    text-decoration: none;
+}

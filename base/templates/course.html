@@ -1,0 +1,47 @@
+{% extends 'main.html'%}
+{% load static %}
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/course.css' %}">
+    {% endblock%}
+{% block content %}
+
+<form action="" method="GET" class="search-form">
+    {% csrf_token %}
+    <input type="text" name="q" placeholder="enter course name or course code">
+    <input type="submit" value="search">
+</form>
+
+<div class="course-container">
+{% if messages %}
+    {% for message in messages %}
+        <div class="message">{{message}}</div>
+    {% endfor %}
+{% endif %}
+
+<center>
+       <h1>Course page</h1>
+        <table class="course-table">
+            <tr>
+                <th>SL NO</th>
+                <th>COURSE NAME</th>
+                <th>COURSE CODE</th>
+                <th>ACTION</th>
+            </tr>
+            {% for i in data %}
+            <tr>
+                <td>{{i.id}}</td>
+                <td>{{i.course_name}}</td>
+                <td>{{i.course_code}}</td>
+                <td><a class="enroll-btn" href="{% url 'enroll' i.id %}">Enroll</a></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td>no courses available</td>
+            </tr>
+            {% endfor %}
+        </table>
+</center>
+
+</div>
+
+{% endblock %}

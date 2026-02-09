@@ -1,0 +1,43 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/login_.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="login-container">
+    <div class="login-box">
+
+        <h1>Login</h1>
+        <hr>
+        {% if status %}
+            <div class="error-message">Enter correct username or password</div>
+        {% endif %}
+
+        {% if messages %}
+            {% for msg in messages %}
+                <div class="error-message">{{ msg }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form action="" method="POST">
+            {% csrf_token %}
+
+            <label>User Name:</label>
+            <input type="text" name="username">
+
+            <label>Password:</label>
+            <input type="password" name="password">
+
+            {% if messages %}
+                <a href="{% url 'forget_psswd' %}">Forgot Password?</a>
+            {% endif %}
+
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

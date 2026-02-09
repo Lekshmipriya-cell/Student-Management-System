@@ -1,0 +1,43 @@
+{% extends 'main.html'%}
+{% block content %}
+{% load static %}
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/enroll_list.css' %}">
+    {% endblock%}
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+<div class="enroll-container">
+
+<center>
+    <h1>Enrolled list are display below</h1>
+
+    <table class="enroll-table">
+        <tr>
+            <th>Student</th>
+            <th>Course</th>
+            <th>Action</th>
+        </tr>
+        {% if data %}
+           {% for i in data %}
+                <tr>
+                    <td>{{ i.student.user.username }}</td>
+                    <td>{{ i.course.course_name }}</td>
+                    <td><a href="{% url 'delete_course' i.id %}"><button type="submit" class="delete-btn">Delete</button></a></a></td>
+                </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td>No courses enrolled yet.</td>
+            </tr>
+        {% endif %}
+    </table>
+</center>
+
+</div>
+
+{% endblock %}
